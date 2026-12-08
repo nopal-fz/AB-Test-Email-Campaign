@@ -1,0 +1,268 @@
+{
+ "n": 64000,
+ "arm_sizes": {
+  "No E-Mail": 21306,
+  "Mens E-Mail": 21307,
+  "Womens E-Mail": 21387
+ },
+ "srm": {
+  "arms": [
+   "No E-Mail",
+   "Mens E-Mail",
+   "Womens E-Mail"
+  ],
+  "observed": [
+   21306,
+   21307,
+   21387
+  ],
+  "expected": [
+   21333.333333333332,
+   21333.333333333332,
+   21333.333333333332
+  ],
+  "chi2": 0.20253125000000002,
+  "p_value": 0.9036929575604196
+ },
+ "max_abs_smd": 0.01365900039927897,
+ "mde": [
+  {
+   "metric": "visit",
+   "control_mean": 0.10616727682343002,
+   "mde_absolute": 0.008361637539166614,
+   "mde_relative": 0.07875908461957731
+  },
+  {
+   "metric": "conversion",
+   "control_mean": 0.005726086548390125,
+   "mde_absolute": 0.002048093835095838,
+   "mde_relative": 0.35767776434878623
+  },
+  {
+   "metric": "spend",
+   "control_mean": 0.6527893551112361,
+   "mde_absolute": 0.3145457661706895,
+   "mde_relative": 0.4818487980967314
+  }
+ ],
+ "effects": [
+  {
+   "mean_treatment": 0.18275684047496127,
+   "mean_control": 0.10616727682343002,
+   "diff": 0.07658956365153125,
+   "ci_low": 0.06995314760976148,
+   "ci_high": 0.083225979693301,
+   "se": 0.0033858878117283653,
+   "p_value": 1.3644511962742905e-112,
+   "relative_lift": 0.721404616781399,
+   "arm": "Mens E-Mail",
+   "metric": "visit",
+   "boot_ci_low": NaN,
+   "boot_ci_high": NaN,
+   "p_holm": 8.186707177645743e-112
+  },
+  {
+   "mean_treatment": 0.01253109306800582,
+   "mean_control": 0.005726086548390125,
+   "diff": 0.006805006519615695,
+   "ci_low": 0.005000070747732389,
+   "ci_high": 0.008609942291499001,
+   "se": 0.0009208727857351216,
+   "p_value": 1.50181578515438e-13,
+   "relative_lift": 1.188421876286328,
+   "arm": "Mens E-Mail",
+   "metric": "conversion",
+   "boot_ci_low": NaN,
+   "boot_ci_high": NaN,
+   "p_holm": 6.00726314061752e-13
+  },
+  {
+   "mean_treatment": 1.422616511005773,
+   "mean_control": 0.6527893551112361,
+   "diff": 0.7698271558945368,
+   "ci_low": 0.4851397325684076,
+   "ci_high": 1.0545145792206658,
+   "se": 0.14524656024868676,
+   "p_value": 1.163814968225482e-07,
+   "relative_lift": 1.1792887703620063,
+   "arm": "Mens E-Mail",
+   "metric": "spend",
+   "boot_ci_low": 0.4840224235694457,
+   "boot_ci_high": 1.0517274008643562,
+   "p_holm": 3.491444904676446e-07
+  },
+  {
+   "mean_treatment": 0.151400383410483,
+   "mean_control": 0.10616727682343002,
+   "diff": 0.045233106587052985,
+   "ci_low": 0.03889349376208028,
+   "ci_high": 0.05157271941202569,
+   "se": 0.003234462099090751,
+   "p_value": 2.4324477023127946e-44,
+   "relative_lift": 0.4260550702669102,
+   "arm": "Womens E-Mail",
+   "metric": "visit",
+   "boot_ci_low": NaN,
+   "boot_ci_high": NaN,
+   "p_holm": 1.2162238511563973e-43
+  },
+  {
+   "mean_treatment": 0.008837144059475383,
+   "mean_control": 0.005726086548390125,
+   "diff": 0.003111057511085258,
+   "ci_low": 0.0014985923661468032,
+   "ci_high": 0.004723522656023713,
+   "se": 0.0008226770775551195,
+   "p_value": 0.00015602839508556404,
+   "relative_lift": 0.5433130436982172,
+   "arm": "Womens E-Mail",
+   "metric": "conversion",
+   "boot_ci_low": NaN,
+   "boot_ci_high": NaN,
+   "p_holm": 0.0003120567901711281
+  },
+  {
+   "mean_treatment": 1.0772015710478329,
+   "mean_control": 0.6527893551112361,
+   "diff": 0.4244122159365967,
+   "ci_low": 0.16895678988377877,
+   "ci_high": 0.6798676419894147,
+   "se": 0.13033285852919116,
+   "p_value": 0.0011293971023632475,
+   "relative_lift": 0.6501518638646863,
+   "arm": "Womens E-Mail",
+   "metric": "spend",
+   "boot_ci_low": 0.15190203755799717,
+   "boot_ci_high": 0.6861487522795535,
+   "p_holm": 0.0011293971023632475
+  }
+ ],
+ "variance_reduction": [
+  {
+   "arm": "Mens E-Mail",
+   "method": "unadjusted",
+   "diff": 0.7698271558945368,
+   "ci_low": 0.4851397325684076,
+   "ci_high": 1.0545145792206658,
+   "ci_width": 0.5693748466522582,
+   "p_value": 1.163814968225482e-07,
+   "corr": NaN,
+   "variance_reduction": NaN,
+   "ci_width_vs_unadjusted": 1.0
+  },
+  {
+   "arm": "Mens E-Mail",
+   "method": "CUPED (history)",
+   "diff": 0.7674384994278022,
+   "ci_low": 0.4828128537957845,
+   "ci_high": 1.0520641450598198,
+   "ci_width": 0.5692512912640353,
+   "p_value": 1.2653144672519566e-07,
+   "corr": 0.02092254695606989,
+   "variance_reduction": 0.00043775297112880196,
+   "ci_width_vs_unadjusted": 0.9997829981620203
+  },
+  {
+   "arm": "Mens E-Mail",
+   "method": "regression, all covariates",
+   "diff": 0.7668913937527175,
+   "ci_low": 0.48256587970596754,
+   "ci_high": 1.0512169077994675,
+   "ci_width": 0.5686510280935,
+   "p_value": 1.2469635212435357e-07,
+   "corr": NaN,
+   "variance_reduction": NaN,
+   "ci_width_vs_unadjusted": 0.99872874862138
+  },
+  {
+   "arm": "Womens E-Mail",
+   "method": "unadjusted",
+   "diff": 0.4244122159365967,
+   "ci_low": 0.16895678988377877,
+   "ci_high": 0.6798676419894147,
+   "ci_width": 0.510910852105636,
+   "p_value": 0.0011293971023632475,
+   "corr": NaN,
+   "variance_reduction": NaN,
+   "ci_width_vs_unadjusted": 1.0
+  },
+  {
+   "arm": "Womens E-Mail",
+   "method": "CUPED (history)",
+   "diff": 0.42270092315649777,
+   "ci_low": 0.1672937916400858,
+   "ci_high": 0.6781080546729097,
+   "ci_width": 0.5108142630328238,
+   "p_value": 0.0011802047342596457,
+   "corr": 0.019508878564568396,
+   "variance_reduction": 0.0003805963428468173,
+   "ci_width_vs_unadjusted": 0.9998109473063371
+  },
+  {
+   "arm": "Womens E-Mail",
+   "method": "regression, all covariates",
+   "diff": 0.42465916820189825,
+   "ci_low": 0.16942551914053944,
+   "ci_high": 0.679892817263257,
+   "ci_width": 0.5104672981227176,
+   "p_value": 0.0011102043025012073,
+   "corr": NaN,
+   "variance_reduction": NaN,
+   "ci_width_vs_unadjusted": 0.9991318368339792
+  }
+ ],
+ "policies": [
+  {
+   "policy": "No e-mail",
+   "share_emailed": 0.0,
+   "spend_per_customer": 0.6519529687500001,
+   "profit_per_customer": 0.26078118750000007,
+   "gain_vs_no_email": 0.0,
+   "gain_ci_low": 0.0,
+   "gain_ci_high": 0.0
+  },
+  {
+   "policy": "Mens e-mail to everyone",
+   "share_emailed": 1.0,
+   "spend_per_customer": 1.4208604687500002,
+   "profit_per_customer": 0.5183441875,
+   "gain_vs_no_email": 0.25756300000000004,
+   "gain_ci_low": 0.14208686406250004,
+   "gain_ci_high": 0.3676584296875
+  },
+  {
+   "policy": "Womens e-mail to everyone",
+   "share_emailed": 1.0,
+   "spend_per_customer": 1.07991140625,
+   "profit_per_customer": 0.3819645625,
+   "gain_vs_no_email": 0.12118337499999994,
+   "gain_ci_low": 0.018127759375,
+   "gain_ci_high": 0.21783784843749995
+  },
+  {
+   "policy": "Rule: Mens e-mail if bought mens, else Womens",
+   "share_emailed": 1.0,
+   "spend_per_customer": 1.4321550000000003,
+   "profit_per_customer": 0.522862,
+   "gain_vs_no_email": 0.2620808125000001,
+   "gain_ci_low": 0.14650434531249998,
+   "gain_ci_high": 0.36876971875000003
+  },
+  {
+   "policy": "Uplift model (T-learner)",
+   "share_emailed": 0.94253125,
+   "spend_per_customer": 1.3250114062500002,
+   "profit_per_customer": 0.48287800000000014,
+   "gain_vs_no_email": 0.2220968125000001,
+   "gain_ci_low": 0.11322721093750003,
+   "gain_ci_high": 0.33241549375
+  }
+ ],
+ "uplift_model_mix": {
+  "Mens E-Mail": 0.760421875,
+  "Womens E-Mail": 0.182109375,
+  "No E-Mail": 0.05746875
+ },
+ "share_zero_spend": 0.99096875,
+ "git_sha": "e0f12ee"
+}
