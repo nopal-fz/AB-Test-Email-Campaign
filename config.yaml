@@ -27,8 +27,8 @@ segments:
   - {name: bought_both, query: "mens == 1 and womens == 1"}
   - {name: newbie, query: "newbie == 1"}
   - {name: returning, query: "newbie == 0"}
-  - {name: recent_1_3_months, query: "recency <= 3"}
-  - {name: lapsed_10_12_months, query: "recency >= 10"}
+  - {name: recent_1-3_months, query: "recency <= 3"}
+  - {name: lapsed_10-12_months, query: "recency >= 10"}
 
 uplift:
   folds: 5

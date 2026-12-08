@@ -53,8 +53,8 @@ def plot_effects(effects: pd.DataFrame, path):
     ax.axvline(0, color=INK_2, linewidth=1)
     ax.set_yticks(range(len(metrics)))
     ax.set_yticklabels([names[m] for m in metrics[::-1]])
-    ax.legend(frameon=False, loc="lower right", labelcolor=INK)
-    ax.set_title("Lift vs no e-mail, with 95% CI", color=INK, loc="left")
+    ax.legend(frameon=False, loc="lower left", bbox_to_anchor=(0, 1.0), ncol=2, labelcolor=INK)
+    ax.set_title("Lift vs no e-mail, with 95% CI", color=INK, loc="left", pad=26)
     _style(ax, "Relative lift (%)")
     ax.grid(axis="y", visible=False)
     _save(fig, path)
@@ -71,8 +71,8 @@ def plot_variance(variance: pd.DataFrame, path):
     ax.axvline(0, color=INK_2, linewidth=1)
     ax.set_yticks(range(len(methods)))
     ax.set_yticklabels(methods[::-1])
-    ax.legend(frameon=False, loc="lower right", labelcolor=INK)
-    ax.set_title("Spend effect ($ per customer): same estimate, narrower CI", color=INK, loc="left", fontsize=10.5)
+    ax.legend(frameon=False, loc="lower left", bbox_to_anchor=(0, 1.0), ncol=2, labelcolor=INK)
+    ax.set_title("Spend effect by estimation method ($ per customer, 95% CI)", color=INK, loc="left", fontsize=10.5, pad=26)
     _style(ax, "Difference in spend per customer ($)")
     ax.grid(axis="y", visible=False)
     _save(fig, path)
@@ -88,8 +88,8 @@ def plot_segments(hte: pd.DataFrame, path, segments: list):
     ax.axvline(0, color=INK_2, linewidth=1)
     ax.set_yticks(range(len(segments)))
     ax.set_yticklabels([s.replace("_", " ") for s in segments[::-1]])
-    ax.legend(frameon=False, loc="lower right", labelcolor=INK)
-    ax.set_title("Spend effect by segment ($ per customer, 95% CI)", color=INK, loc="left")
+    ax.legend(frameon=False, loc="lower left", bbox_to_anchor=(0, 1.0), ncol=2, labelcolor=INK)
+    ax.set_title("Spend effect by segment ($ per customer, 95% CI)", color=INK, loc="left", pad=26)
     _style(ax, "Difference in spend per customer ($)")
     ax.grid(axis="y", visible=False)
     _save(fig, path)
@@ -119,7 +119,7 @@ def plot_policies(policy: pd.DataFrame, path):
     ax.set_yticks(range(len(p)))
     ax.set_yticklabels(p["policy"])
     ax.xaxis.set_major_formatter(FuncFormatter(lambda v, _: f"${v:.2f}"))
-    ax.set_title("Profit gain per customer vs no e-mail (95% bootstrap CI)", color=INK, loc="left", fontsize=10.5)
+    ax.set_title("Profit gain vs no e-mail, 95% CI", color=INK, loc="left", fontsize=10.5)
     _style(ax, "Profit per customer ($)")
     ax.grid(axis="y", visible=False)
     _save(fig, path)
@@ -213,7 +213,7 @@ def write_report(r: dict, report_dir: Path) -> Path:
     def hte_tab(h, metric):
         f = (lambda v: f"{v * 100:+.2f} pts") if metric == "visit" else (lambda v: f"{'+' if v >= 0 else '-'}${abs(v):.3f}")
         return table(pd.DataFrame({"segment": h["segment"].str.replace("_", " "), "arm": h["arm"],
-                                   "customers in segment": h["customers"].map("{:,}".format),
+                                   "customers (arm + control)": h["customers"].map("{:,}".format),
                                    "effect": h["effect"].map(f),
                                    "95% CI": [f"{f(a)} to {f(b)}" for a, b in zip(h.ci_low, h.ci_high)],
                                    "interaction p": h["interaction_p"].map(pval)}))
@@ -277,8 +277,8 @@ def write_report(r: dict, report_dir: Path) -> Path:
         "## 5. Variance reduction on spend",
         "",
         f"CUPED with `{exp['cuped_covariate']}` (pre-period spend): correlation with 2-week spend "
-        + ", ".join(f"{a} arm pair {c:.3f}" for a, c in zip(cu.arm, cu["corr"])) + "; variance reduction "
-        + ", ".join(f"{v:.1%}" for v in cu["variance_reduction"]) + ". "
+        + ", ".join(f"{a} vs control {c:.3f}" for a, c in zip(cu.arm, cu["corr"])) + "; variance reduction "
+        + ", ".join(f"{v:.2%}" for v in cu["variance_reduction"]) + ". "
         "Regression adjustment uses every pre-treatment covariate (Lin 2013, HC2 standard errors).",
         "",
         table(var_tab),
