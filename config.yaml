@@ -1,0 +1,43 @@
+# Every number in the README comes from a run with this file.
+
+seed: 42
+
+data:
+  url: http://www.minethatdata.com/Kevin_Hillstrom_MineThatData_E-MailAnalytics_DataMiningChallenge_2008.03.20.csv
+  # SHA-256 of the original file, as published by the libuplift package
+  sha256: 0e5893329d8b93cefecc571777672028290ab69865718020c78c7284f291aece
+
+experiment:
+  control: No E-Mail
+  treatments: [Mens E-Mail, Womens E-Mail]
+  # the design: each customer had a 1/3 chance of each arm
+  allocation: {No E-Mail: 0.3333333333, Mens E-Mail: 0.3333333333, Womens E-Mail: 0.3333333333}
+  metrics: [visit, conversion, spend]
+  primary_metric: spend          # dollars per customer in the 2 weeks after the email
+  alpha: 0.05
+  power: 0.80
+  # pre-treatment columns: known before the email was sent, so they cannot be affected by it
+  covariates: [recency, history, mens, womens, newbie, zip_code, channel]
+  cuped_covariate: history       # dollars spent in the year before the test
+
+segments:
+  # decided before looking at results; anything else is exploratory
+  - {name: bought_mens_only, query: "mens == 1 and womens == 0"}
+  - {name: bought_womens_only, query: "mens == 0 and womens == 1"}
+  - {name: bought_both, query: "mens == 1 and womens == 1"}
+  - {name: newbie, query: "newbie == 1"}
+  - {name: returning, query: "newbie == 0"}
+  - {name: recent_1_3_months, query: "recency <= 3"}
+  - {name: lapsed_10_12_months, query: "recency >= 10"}
+
+uplift:
+  folds: 5
+  bootstrap: 1000
+
+decision:
+  # Simple unit economics, stated as assumptions (the data has no cost or margin):
+  gross_margin: 0.40       # share of incremental spend that is profit
+  cost_per_email: 0.05     # dollars: sending + creative + an allowance for unsubscribes
+  sensitivity:
+    gross_margin: [0.25, 0.40, 0.55]
+    cost_per_email: [0.01, 0.05, 0.25]
